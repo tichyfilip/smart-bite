@@ -1,13 +1,147 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SmartBite</title>
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBite | less is more. keep it simple.</title>
+    <meta name="description" content="Prémiové tyčinky z jednoduchých a funkčních ingrediencí. Stabilní energie bez zbytečné chemie.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script type="module" src="https://unpkg.com/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
 </head>
 <body>
+    <div id="particles-container"></div>
 
-  <script src="js/main.js" defer></script>
+    <header class="header">
+        <div class="logo">
+            <img src="assets/brand/logo.png" alt="SmartBite" height="32">
+        </div>
+        <nav class="nav glass">
+            <a href="#" class="nav-item active">Domů</a>
+            <a href="#" class="nav-item">Tyčinky</a>
+            <a href="#" class="nav-item">Složení</a>
+            <a href="#" class="nav-item">O nás</a>
+            <a href="#" class="nav-item">Kontakt</a>
+        </nav>
+        <button class="contact-btn">Košík (0)</button>
+    </header>
+
+    <main class="hero">
+        <div class="hero-content">
+            <!-- Big background particles (l1–l4) are generated as SVG in main.js -->
+            <div class="flakes-container"></div>
+
+            <div class="hero-left">
+                <h1 class="main-title">
+                    less is<br>
+                    <span class="accent">more.</span>
+                </h1>
+                <p class="description">
+                    Prémiové tyčinky z jednoduchých a funkčních ingrediencí. <br>
+                    Stabilní energie a soustředění na celý den — <br>
+                    bez zbytečné chemie.
+                </p>
+                <div class="cta-group">
+                    <button class="primary-btn">
+                        Koupit teď
+                        <span class="plus-icon">+</span>
+                    </button>
+                </div>
+                <div class="award-badge">
+                    <div class="award-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 18C6 10 11 5 19 5C19 13 14 18 6 18Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                            <path d="M6 18L13 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div class="award-text">
+                        <span class="award-title">100% PŘÍRODNÍ</span>
+                        <span class="award-subtitle">BEZ UMĚLÝCH PŘÍSAD</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ingredients-container-bg">
+                <model-viewer class="ingredient b7" src="assets/models/raspberry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="200deg 50deg auto"></model-viewer>
+                <model-viewer class="ingredient b8" src="assets/models/cranberry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="300deg 110deg auto"></model-viewer>
+                <model-viewer class="ingredient b9" src="assets/models/coconut.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="80deg 35deg auto"></model-viewer>
+            </div>
+
+            <div class="hero-center">
+                <div class="tube-stage">
+                    <model-viewer id="product-tube" class="main-product"
+                        src="assets/models/tube-malina.glb"
+                        alt="SmartBite tuba"
+                        environment-image="neutral"
+                        exposure="1.2"
+                        shadow-intensity="0"
+                        interaction-prompt="none"
+                        disable-zoom
+                        field-of-view="30deg"
+                        camera-orbit="0deg 90deg 135%"
+                        max-camera-orbit="Infinity 157.5deg 1000%"></model-viewer>
+                </div>
+            </div>
+
+            <div class="ingredients-container">
+                <model-viewer class="ingredient b1" src="assets/models/raspberry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="20deg 60deg auto"></model-viewer>
+                <model-viewer class="ingredient b2" src="assets/models/cranberry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="140deg 75deg auto"></model-viewer>
+                <model-viewer class="ingredient b3" src="assets/models/coconut.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="250deg 45deg auto"></model-viewer>
+                <model-viewer class="ingredient b4" src="assets/models/raspberry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="330deg 100deg auto"></model-viewer>
+                <model-viewer class="ingredient b5" src="assets/models/cranberry.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="60deg 40deg auto"></model-viewer>
+                <model-viewer class="ingredient b6" src="assets/models/coconut.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="170deg 120deg auto"></model-viewer>
+            </div>
+
+            <div class="hero-right">
+                <div class="product-carousel">
+                    <div class="carousel-cards">
+                        <div class="card active" data-flavor="malina">
+                            <div class="card-media">
+                                <model-viewer class="card-tube" src="assets/models/tube-malina.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="20deg 85deg auto"></model-viewer>
+                            </div>
+                            <div class="card-info">
+                                <span>Malina & kokos</span>
+                                <span>49 Kč</span>
+                            </div>
+                        </div>
+                        <div class="card" data-flavor="datle">
+                            <div class="card-media">
+                                <model-viewer class="card-tube" src="assets/models/tube-datle.glb" environment-image="neutral" exposure="1.2" interaction-prompt="none" camera-orbit="20deg 85deg auto"></model-viewer>
+                            </div>
+                            <div class="card-info">
+                                <span>Datle & fíky</span>
+                                <span>49 Kč</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-nav">
+                        <button class="nav-arrow">←</button>
+                        <button class="nav-arrow">→</button>
+                    </div>
+                </div>
+                <h2 class="side-title">
+                    keep it<br>
+                    <span class="accent">simple.</span>
+                </h2>
+            </div>
+        </div>
+    </main>
+
+    <!-- Preload tube and ingredient models so the flavor swap doesn't flash -->
+    <div class="model-preload" aria-hidden="true">
+        <model-viewer src="assets/models/tube-malina.glb" loading="eager"></model-viewer>
+        <model-viewer src="assets/models/tube-datle.glb" loading="eager"></model-viewer>
+        <model-viewer src="assets/models/raspberry.glb" loading="eager"></model-viewer>
+        <model-viewer src="assets/models/cranberry.glb" loading="eager"></model-viewer>
+        <model-viewer src="assets/models/coconut.glb" loading="eager"></model-viewer>
+        <model-viewer src="assets/models/date.glb" loading="eager"></model-viewer>
+        <model-viewer src="assets/models/fig.glb" loading="eager"></model-viewer>
+        <model-viewer src="assets/models/almond.glb" loading="eager"></model-viewer>
+    </div>
+
+    <script src="js/main.js"></script>
 </body>
 </html>
