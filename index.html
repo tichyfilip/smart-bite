@@ -13,17 +13,23 @@
     <script type="module" src="https://unpkg.com/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
 </head>
 <body>
+    <!-- Mix background for the Tyčinky state; gradient is set from THEMES in main.js -->
+    <div class="mix-bg" aria-hidden="true"></div>
     <div id="particles-container"></div>
 
     <header class="header">
-        <div class="logo">
-            <img src="assets/brand/logo.png" alt="SmartBite" height="32">
-        </div>
+        <a href="#" class="logo" aria-label="SmartBite – domů">
+            <picture>
+                <source srcset="assets/brand/smartbite-logo.webp?v=3" type="image/webp">
+                <img src="assets/brand/smartbite-logo.png?v=3" alt="SmartBite" width="240" height="80">
+            </picture>
+        </a>
         <nav class="nav glass">
-            <a href="#" class="nav-item active">Domů</a>
-            <a href="#" class="nav-item">Tyčinky</a>
-            <a href="#" class="nav-item">Složení</a>
+            <span class="nav-pill" aria-hidden="true"></span>
             <a href="#" class="nav-item">O nás</a>
+            <a href="#" class="nav-item" data-view="bars">Tyčinky</a>
+            <a href="#" class="nav-item active" data-view="home">Domů</a>
+            <a href="#" class="nav-item" data-view="composition">Složení</a>
             <a href="#" class="nav-item">Kontakt</a>
         </nav>
         <button class="contact-btn">Košík (0)</button>
@@ -129,6 +135,17 @@
             </div>
         </div>
     </main>
+
+    <!-- "Složení" state card; content is rendered from COMPOSITION in main.js -->
+    <aside class="ingredients-card" role="dialog" aria-labelledby="ingredients-card-title"></aside>
+
+    <!-- "Tyčinky" state; tubes and configurator are rendered from PRODUCTS in main.js -->
+    <section class="bars-scene" aria-label="Tyčinky">
+        <div class="bars-tubes"></div>
+        <div class="bars-config-wrap">
+            <div class="bars-config"></div>
+        </div>
+    </section>
 
     <!-- Preload tube and ingredient models so the flavor swap doesn't flash -->
     <div class="model-preload" aria-hidden="true">
