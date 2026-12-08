@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script type="module" src="https://unpkg.com/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
 </head>
 <body>
@@ -147,18 +147,13 @@
         </div>
     </section>
 
-    <!-- Preload tube and ingredient models so the flavor swap doesn't flash -->
+    <!-- Preload the Datle ingredients (everything else is already on the page) so the flavor swap doesn't flash -->
     <div class="model-preload" aria-hidden="true">
-        <model-viewer src="assets/models/tube-malina.glb" loading="eager"></model-viewer>
-        <model-viewer src="assets/models/tube-datle.glb" loading="eager"></model-viewer>
-        <model-viewer src="assets/models/raspberry.glb" loading="eager"></model-viewer>
-        <model-viewer src="assets/models/cranberry.glb" loading="eager"></model-viewer>
-        <model-viewer src="assets/models/coconut.glb" loading="eager"></model-viewer>
         <model-viewer src="assets/models/date.glb" loading="eager"></model-viewer>
         <model-viewer src="assets/models/fig.glb" loading="eager"></model-viewer>
         <model-viewer src="assets/models/almond.glb" loading="eager"></model-viewer>
     </div>
 
-    <script src="js/main.js"></script>
+    <script defer src="js/main.js"></script>
 </body>
 </html>

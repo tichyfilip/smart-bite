@@ -209,12 +209,19 @@ window.addEventListener('mousemove', (e) => {
 });
 
 // Tilt the tube toward the cursor + switch spin + state turns, via the camera orbit
+let lastOrbit = '';
 function updateTubeOrbit() {
     const theta = (currentMouse.x * 40) + switchSpin + tubeView.comp + tubeView.ride;
     const phi = 90 + currentMouse.y * 20;
-    tube.cameraOrbit = `${theta}deg ${phi}deg ${TUBE_RADIUS}`;
+    // Re-render the tube only when the orbit actually moves; an idle page then draws no 3D at all
+    const orbit = `${theta.toFixed(2)}deg ${phi.toFixed(2)}deg ${TUBE_RADIUS}`;
+    if (orbit === lastOrbit) return;
+    lastOrbit = orbit;
+    tube.cameraOrbit = orbit;
     if (tube.jumpCameraToGoal) tube.jumpCameraToGoal();
 }
+
+const flakeEls = flakesBG.getElementsByClassName('flake');
 
 function animate() {
     const time = Date.now() * 0.001;
@@ -230,16 +237,14 @@ function animate() {
 
     // Each ingredient: pointer repulsion + float (only if not switching)
     if (!isSwitching) {
+        // All reads before any write: one layout per frame instead of one per ingredient; none without a mouse
+        const rects = mouse.px > -9999 ? [...allIngredients].map(ing => ing.getBoundingClientRect()) : null;
         allIngredients.forEach((ing, i) => {
-            const r = ing.getBoundingClientRect();
-            const cx = r.left + r.width / 2;
-            const cy = r.top + r.height / 2;
-
-            const diffX = mouse.px - cx;
-            const diffY = mouse.py - cy;
-            const distance = Math.sqrt(diffX * diffX + diffY * diffY) || 1;
-
             let targetRx = 0, targetRy = 0, speedMult = 1;
+            const r = rects && rects[i];
+            const diffX = r ? mouse.px - (r.left + r.width / 2) : 0;
+            const diffY = r ? mouse.py - (r.top + r.height / 2) : 0;
+            const distance = r ? Math.sqrt(diffX * diffX + diffY * diffY) || 1 : Infinity;
 
             if (distance < 400) {
                 const force = (400 - distance) / 400;
@@ -272,7 +277,7 @@ function animate() {
     }
 
     // Flakes float - always
-    document.querySelectorAll('.flake').forEach((flake, i) => {
+    [...flakeEls].forEach((flake, i) => {
         const dur = 10 + i * 2;
         const phase = (time + i * 1.2) * (Math.PI * 2 / dur);
         const floatY = Math.sin(phase) * 20;
@@ -750,11 +755,17 @@ barsTubesLayer.innerHTML = PRODUCTS.flavors.filter(f => f.model).map(f => `
     <button class="bars-tube" type="button" data-flavor="${f.id}" aria-label="Vybrat ${f.label}">
         <div class="bars-tube-float">
             <model-viewer src="${f.model}" alt="${f.label}" environment-image="neutral" exposure="1.2"
-                interaction-prompt="none" disable-zoom auto-rotate auto-rotate-delay="0"
+                interaction-prompt="none" disable-zoom auto-rotate-delay="0"
                 rotation-per-second="18deg" camera-orbit="0deg 85deg auto"></model-viewer>
         </div>
     </button>`).join('');
 const barTubes = barsTubesLayer.querySelectorAll('.bars-tube');
+const barModels = barsTubesLayer.querySelectorAll('model-viewer');
+
+// Auto-rotate redraws every frame, even while the scene is hidden: spin only around the Tyčinky view
+function spinBarTubes(on) {
+    barModels.forEach(m => m.toggleAttribute('auto-rotate', on));
+}
 
 function optionButtons(group, cls) {
     return PRODUCTS[GROUPS[group]].map(o => `
@@ -959,6 +970,7 @@ function prepareBars() {
     updateConfigUI(false);
     applyBarsFlavor(barsConfig.flavor, true);
     barsConfigCard.scrollTop = 0;
+    spinBarTubes(true);
     barsTl = buildBarsTimeline();
     return barsTl;
 }
@@ -1049,6 +1061,7 @@ function finishTransition(target) {
     transitionTarget = null;
     isAnimating = false;
     setActiveNav(NAV_ITEMS[view]);
+    spinBarTubes(view === 'bars');
 
     if (view === 'composition') compCard.querySelector('.ic-close').focus({ preventScroll: true });
     else if (compCard.contains(document.activeElement) || barsScene.contains(document.activeElement)) {
