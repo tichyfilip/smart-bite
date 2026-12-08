@@ -86,10 +86,13 @@ body.datle-theme {
 .logo {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    transition: transform 0.3s ease;
 }
 
-.logo img { display: block; height: 32px; width: auto; }
+.logo:hover { transform: scale(1.04); }
+
+.logo picture { display: block; }
+.logo img { display: block; height: 80px; width: auto; }
 
 .nav {
     display: flex;
@@ -109,7 +112,21 @@ body.datle-theme {
     -webkit-backdrop-filter: blur(20px);
 }
 
+/* Sliding active indicator; positioned by main.js */
+.nav-pill {
+    position: absolute;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    left: 0;
+    width: 0;
+    border-radius: 100px;
+    background: var(--accent-color);
+    pointer-events: none;
+}
+
 .nav-item {
+    position: relative;
+    z-index: 1;
     font-family: var(--font-main);
     color: var(--muted-color);
     text-decoration: none;
@@ -120,11 +137,12 @@ body.datle-theme {
     transition: all 0.3s ease;
 }
 
-.nav-item:hover,
-.nav-item.active {
+.nav-item:hover {
     background: var(--accent-color);
     color: var(--accent-text);
 }
+
+.nav-item.active { color: var(--accent-text); }
 
 .contact-btn {
     background: rgba(0, 0, 0, 0.5);
@@ -135,7 +153,9 @@ body.datle-theme {
     font-weight: 600;
     font-size: 0.85rem;
     cursor: pointer;
-    transition: all 0.3s ease;
+    /* scale is the add-to-cart bump (GSAP via --bump), kept out of the transition */
+    scale: var(--bump, 1);
+    transition: background 0.3s ease, transform 0.3s ease;
 }
 
 .contact-btn:hover {
@@ -196,7 +216,7 @@ body.datle-theme {
     overflow: visible;
     pointer-events: none;
     z-index: -1;
-    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2)) blur(var(--fly-blur, 0px));
 }
 
 .l1 { top: 10%; left: 15%; }
@@ -373,8 +393,15 @@ body.datle-theme {
     pointer-events: none;
     --poster-color: transparent;
     --progress-bar-color: transparent;
-    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3)) blur(var(--fly-blur, 0px));
     transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* "Složení" fly-out offsets; separate from the per-frame transform set in main.js */
+.ingredient,
+.flake {
+    translate: var(--fly-x, 0px) var(--fly-y, 0px);
+    scale: var(--fly-s, 1);
 }
 
 .b1 { top: 25%; left: 30%; width: 160px; }
@@ -508,6 +535,384 @@ body.datle-theme {
 
 .side-title { align-self: flex-end; text-align: right; }
 
+/* ---------- Tyčinky: camera ride layers (GSAP tweens --ride-* on body) ---------- */
+
+.flakes-container { translate: var(--ride-far, 0vw) 0; }
+
+.hero-left,
+.side-title { translate: var(--ride-mid, 0vw) 0; }
+
+.ingredients-container,
+.ingredients-container-bg,
+.tube-stage { translate: var(--ride-near, 0vw) 0; }
+
+.mix-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+}
+
+/* ---------- Tyčinky scene ---------- */
+
+.bars-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 105;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+}
+
+.bars-tubes {
+    position: absolute;
+    left: 4%;
+    right: calc(4% + 460px + 2rem);
+    top: 9rem;
+    bottom: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.bars-tube {
+    width: min(24vw, 320px);
+    height: min(70vh, 600px);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.bars-tube-float {
+    width: 100%;
+    height: 100%;
+    animation: barsFloat 4s ease-in-out infinite;
+}
+
+.bars-tube:nth-child(2) .bars-tube-float { animation-delay: -2s; }
+
+@keyframes barsFloat {
+    0%, 100% { transform: translateY(8px); }
+    50% { transform: translateY(-8px); }
+}
+
+.bars-tube model-viewer {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    pointer-events: none;
+    --poster-color: transparent;
+    --progress-bar-color: transparent;
+    filter: drop-shadow(0 30px 45px rgba(0, 0, 0, 0.45));
+}
+
+.bars-config-wrap {
+    position: absolute;
+    right: 4%;
+    top: 9rem;
+    bottom: 2rem;
+    width: min(460px, 92%);
+    display: flex;
+    align-items: center;
+}
+
+.bars-config {
+    width: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.75rem;
+    border-radius: 28px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    pointer-events: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--glass-border) transparent;
+}
+
+.bc-section { margin-top: 1.4rem; }
+.bc-section:first-child { margin-top: 0; }
+
+.bc-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 0.65rem;
+}
+
+.bc-label-note {
+    font-family: var(--font-main);
+    font-weight: 400;
+    font-size: 0.75rem;
+    color: var(--muted-color);
+}
+
+.bc-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.bc-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.bc-pill,
+.bc-option {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.bc-pill {
+    font-family: var(--font-main);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.55rem 1.1rem;
+    border-radius: 100px;
+}
+
+.bc-option {
+    position: relative;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: left;
+    padding: 1.1rem 1rem;
+    border-radius: 18px;
+}
+
+.bc-pill:hover,
+.bc-option:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.bc-pill.active,
+.bc-option.active {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--accent-text);
+}
+
+.bc-badge {
+    position: absolute;
+    top: 0.55rem;
+    right: 0.55rem;
+    background: var(--accent-headline);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    font-size: 0.68rem;
+    font-weight: 700;
+    border-radius: 100px;
+    padding: 0.2rem 0.5rem;
+}
+
+/* Height is animated by GSAP; overflow keeps the inner margin inside */
+.bc-freq { overflow: hidden; }
+.bc-freq > .bc-section:first-child { margin-top: 1.4rem; }
+
+.bc-price-block {
+    margin-top: 1.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--glass-border);
+}
+
+.bc-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+}
+
+.bc-price {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 2.2rem;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.bc-old {
+    color: var(--muted-color);
+    font-size: 1rem;
+}
+
+.bc-unit {
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+}
+
+.bc-cancel {
+    font-size: 0.75rem;
+    color: var(--muted-color);
+    margin-top: 0.3rem;
+}
+
+.bc-add { margin-top: 1.4rem; }
+
+.cart-fly {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    border-radius: 50%;
+    background: var(--accent-headline);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.15);
+    z-index: 200;
+    pointer-events: none;
+}
+
+/* ---------- Složení card ---------- */
+
+/* Position and size are set by main.js (layoutCard) */
+.ingredients-card {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 560px;
+    max-height: 78vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: 120;
+    padding: 2rem;
+    border-radius: 28px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    visibility: hidden;
+    opacity: 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--glass-border) transparent;
+}
+
+.ic-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.ic-badge {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--muted-color);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 100px;
+    padding: 0.35rem 0.8rem;
+}
+
+.ic-close {
+    flex-shrink: 0;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-color);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+}
+
+.ic-close:hover { background: rgba(255, 255, 255, 0.1); }
+
+.ic-title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 2rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 1.25rem 0 1.5rem;
+}
+
+.ic-heading {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+}
+
+.ic-section + .ic-section { margin-top: 1.75rem; }
+
+.ic-text {
+    font-size: 0.9rem;
+    line-height: 1.65;
+}
+
+.ic-text strong {
+    color: var(--accent-headline);
+    font-weight: 600;
+}
+
+.ic-allergens {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-top: 0.6rem;
+}
+
+.ic-note,
+.ic-footer {
+    font-size: 0.75rem;
+    color: var(--muted-color);
+    margin-top: 0.6rem;
+}
+
+.ic-footer { margin-top: 1.5rem; }
+
+.ic-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+.ic-table tr { border-bottom: 1px solid var(--glass-border); }
+.ic-table tr:first-child { border-top: 1px solid var(--glass-border); }
+
+.ic-table th,
+.ic-table td { padding: 0.55rem 0; }
+
+.ic-table th {
+    text-align: left;
+    font-weight: 400;
+}
+
+.ic-table td {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    padding-left: 1rem;
+}
+
+.ic-table tr.sub th,
+.ic-table tr.sub td { color: var(--muted-color); }
+
+.ic-table tr.sub th { padding-left: 1.25rem; }
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1200px) {
@@ -522,23 +927,27 @@ body.datle-theme {
 
 @media (max-width: 768px) {
     body, .hero { height: 100dvh; }
-    .header { padding: 1rem 5%; }
-    .nav { display: none; }
+    .header { padding: 0.75rem 5%; }
+    .header .logo img { height: 44px; } /* beats the 60px rule in the 899px block below */
+    /* nav drops to its own row; O nás / Kontakt lead nowhere yet */
+    .header { flex-wrap: wrap; row-gap: 0.6rem; }
+    .nav { order: 3; margin: 0 auto; }
+    .nav-item:not([data-view]) { display: none; }
     .contact-btn { padding: 0.7rem 1.2rem; font-size: 0.8rem; }
 
     /* overflow: floating flakes near the right edge otherwise widen the mobile layout viewport */
-    .hero { padding: 4.5rem 5% 1.25rem; overflow: hidden; }
+    .hero { padding: 8rem 5% 1.25rem; overflow: hidden; }
     .hero-content { flex-direction: column; padding-top: 0; }
 
     .hero-left, .hero-right { position: relative; } /* so their z-index lifts text above the tube */
     .hero-left { height: auto; padding: 0; gap: 0.9rem; }
-    .main-title { font-size: 3.2rem; }
+    .main-title { font-size: 2.8rem; }
     .description { font-size: 0.9rem; line-height: 1.5; max-width: 62%; }
     .description br { display: none; }
     .award-badge { display: none; }
 
-    .tube-stage { top: 56%; }
-    .main-product { width: 100vw; height: 58dvh; }
+    .tube-stage { top: 60%; }
+    .main-product { width: 100vw; height: 50dvh; }
 
     .hero-right {
         width: 100%;
@@ -567,4 +976,33 @@ body.datle-theme {
     .b7 { width: 40px; }
     .b8 { width: 34px; }
     .b9 { width: 36px; }
+}
+
+@media (max-width: 899px) {
+    .logo img { height: 60px; }
+
+    .bars-tubes {
+        left: 16px;
+        right: 16px;
+        top: 8rem;
+        bottom: auto;
+        height: 30vh;
+    }
+
+    .bars-tube { width: 38vw; height: 100%; }
+
+    .bars-config-wrap {
+        left: 16px;
+        right: 16px;
+        width: auto;
+        top: calc(8rem + 30vh + 8px);
+        bottom: 16px;
+        align-items: flex-start;
+    }
+
+    .bars-config { padding: 1.25rem; }
+    .bc-options { margin-top: 0.5rem; }
+    .bc-badge { top: -0.6rem; right: 0.6rem; }
+    .ingredients-card { padding: 1.5rem 1.25rem; }
+    .ic-title { font-size: 1.6rem; }
 }
