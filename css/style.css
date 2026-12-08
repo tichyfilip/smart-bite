@@ -517,3 +517,54 @@ body.datle-theme {
     .hero-right { align-items: center; text-align: center; }
     .side-title { align-self: center; text-align: center; }
 }
+
+/* ---------- Mobile: one screen, text on top, tube in the middle, cards at the bottom ---------- */
+
+@media (max-width: 768px) {
+    body, .hero { height: 100dvh; }
+    .header { padding: 1rem 5%; }
+    .nav { display: none; }
+    .contact-btn { padding: 0.7rem 1.2rem; font-size: 0.8rem; }
+
+    /* overflow: floating flakes near the right edge otherwise widen the mobile layout viewport */
+    .hero { padding: 4.5rem 5% 1.25rem; overflow: hidden; }
+    .hero-content { flex-direction: column; padding-top: 0; }
+
+    .hero-left, .hero-right { position: relative; } /* so their z-index lifts text above the tube */
+    .hero-left { height: auto; padding: 0; gap: 0.9rem; }
+    .main-title { font-size: 3.2rem; }
+    .description { font-size: 0.9rem; line-height: 1.5; max-width: 62%; }
+    .description br { display: none; }
+    .award-badge { display: none; }
+
+    .tube-stage { top: 56%; }
+    .main-product { width: 100vw; height: 58dvh; }
+
+    .hero-right {
+        width: 100%;
+        height: auto;
+        margin-top: auto;
+        padding: 0;
+        flex-direction: row;
+        align-items: flex-end;
+        text-align: left;
+    }
+    .product-carousel { align-items: flex-start; }
+    .carousel-nav { display: none; }
+    .carousel-cards { gap: 0.6rem; }
+    .card { width: 96px; padding: 0.6rem; padding-top: 3rem; border-radius: 20px; gap: 0.8rem; }
+    .card-media { margin-top: -3.6rem; }
+    .card-tube { width: 60px; height: 76px; margin-left: -30px; }
+    .card-info span:first-child { font-size: 0.7rem; }
+    .side-title { font-size: 2.2rem; align-self: flex-end; text-align: right; }
+
+    .b1 { width: 80px; }
+    .b2 { width: 44px; }
+    .b3 { width: 90px; }
+    .b4 { width: 56px; }
+    .b5 { width: 50px; }
+    .b6 { width: 70px; }
+    .b7 { width: 40px; }
+    .b8 { width: 34px; }
+    .b9 { width: 36px; }
+}
